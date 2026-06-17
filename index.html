@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NDT Field — Structural Assessment Software</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #F7F6F2;
+      color: #1C1C1A;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1C1A3A 0%, #534AB7 100%);
+      color: white;
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 20px;
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto 12px;
+      line-height: 1.6;
+    }
+    .hero .version {
+      font-size: 13px;
+      opacity: 0.55;
+      margin-bottom: 40px;
+    }
+    .btn-download {
+      display: inline-block;
+      background: #1D9E75;
+      color: white;
+      padding: 18px 40px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 8px;
+      transition: background 0.2s;
+    }
+    .btn-download:hover { background: #0F6E56; }
+    .btn-secondary {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      padding: 18px 40px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 8px;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+
+    /* Requirements badge */
+    .requirements {
+      margin-top: 24px;
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    /* Features */
+    .section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 64px 40px;
+    }
+    .section h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1C1A3A;
+      margin-bottom: 12px;
+    }
+    .section .subtitle {
+      font-size: 16px;
+      color: #5F5E5A;
+      margin-bottom: 40px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid #D3D1C7;
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .feature-card .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1C1A3A;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: #5F5E5A;
+      line-height: 1.6;
+    }
+
+    /* Standards */
+    .standards {
+      background: #1C1A3A;
+      color: white;
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .standards h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+    .standards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .standard-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Safety ratings */
+    .ratings {
+      background: white;
+      padding: 64px 40px;
+    }
+    .ratings-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .ratings-inner h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1C1A3A;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .rating-item {
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .rating-item .value {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .rating-item .label {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .rating-item .desc {
+      font-size: 12px;
+      opacity: 0.75;
+    }
+
+    /* Comparison table */
+    .comparison {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 64px 40px;
+    }
+    .comparison h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1C1A3A;
+      margin-bottom: 40px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: #1C1A3A;
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #F1EFE8;
+    }
+    tr:nth-child(even) td { background: #F7F6F2; }
+    .check { color: #1D9E75; font-weight: 700; }
+    .cross { color: #E24B4A; font-weight: 700; }
+
+    /* Portal */
+    .portal-banner {
+      background: linear-gradient(135deg, #1D9E75 0%, #0F6E56 100%);
+      color: white;
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .portal-banner h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .portal-banner p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 24px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-portal {
+      display: inline-block;
+      background: white;
+      color: #0F6E56;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #1C1A3A;
+      color: white;
+      padding: 32px 40px;
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+    footer a { color: #CECBF6; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 16px; }
+      .btn-download, .btn-secondary { display: block; margin: 8px auto; max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>NDT Field</h1>
+    <p>Non-Destructive Testing software for structural concrete assessment in Kenya.</p>
+    <p>Schmidt Hammer · Direct UPV · Indirect UPV · PDF Reports · Public Safety Portal</p>
+    <div class="version">Version 1.0.0 — June 2026 · Developed by Enzyme Studios</div>
+
+    <a href="https://github.com/Kairuware/ndtfield-releases/releases/download/v1.0.0/NDTField_Setup_v1.0.0.exe"
+       class="btn-download">
+      ⬇ Download for Windows
+    </a>
+    <a href="https://github.com/Kairuware/ndtfield-releases/releases/tag/v1.0.0"
+       class="btn-secondary">
+      View release notes
+    </a>
+
+    <div class="requirements">
+      Windows 10/11 64-bit · No installation required · No internet needed · Free
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="section">
+    <h2>Everything a structural engineer needs on site</h2>
+    <p class="subtitle">Capture, calculate, and report concrete quality assessments — fully offline.</p>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon" style="background:#EEEDFE">🔨</div>
+        <h3>Schmidt Hammer</h3>
+        <p>EN 13791, ASTM C805, and custom polynomial curves. Carbonation, moisture, and orientation corrections. Statistical outlier detection and compliance checking.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon" style="background:#E1F5EE">📡</div>
+        <h3>Direct UPV</h3>
+        <p>Three transit time readings per test point. Automatic average and pulse velocity calculation in km/s. Quality rating per BS EN 12504-4.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon" style="background:#FAEEDA">📈</div>
+        <h3>Indirect UPV</h3>
+        <p>Distance-time regression analysis with live OxyPlot chart. Slope, intercept, pulse velocity, R² homogeneity index — all computed automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon" style="background:#FCEBEB">📋</div>
+        <h3>PDF Reports</h3>
+        <p>Professional A4 reports with embedded regression charts. NCA-compatible format with page numbers, standards reference, and disclaimer footer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon" style="background:#EEEDFE">🔌</div>
+        <h3>Device Connectivity</h3>
+        <p>Connect any Schmidt hammer or Pundit via USB or RS-232. Configurable data parser with presets for Proceq, CNS Farnell, and Elcometer devices.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon" style="background:#E1F5EE">🌐</div>
+        <h3>Public Safety Portal</h3>
+        <p>Export JSON and upload to the NDT Field web portal. Anyone can search any building by name or location and see its safety status instantly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standards -->
+  <div class="standards">
+    <h2>Built on international engineering standards</h2>
+    <div class="standards-grid">
+      <div class="standard-badge">BS EN 12504-4</div>
+      <div class="standard-badge">ASTM C597</div>
+      <div class="standard-badge">ASTM C805</div>
+      <div class="standard-badge">EN 13791</div>
+      <div class="standard-badge">IS 13311</div>
+      <div class="standard-badge">NCA Act 2011</div>
+    </div>
+  </div>
+
+  <!-- Quality ratings -->
+  <div class="ratings">
+    <div class="ratings-inner">
+      <h2>Concrete quality classifications</h2>
+      <div class="rating-grid">
+        <div class="rating-item" style="background:#E1F5EE">
+          <div class="value" style="color:#1D9E75">Excellent</div>
+          <div class="label" style="color:#1D9E75">&gt; 4.5 km/s</div>
+          <div class="desc" style="color:#0F6E56">High quality concrete</div>
+        </div>
+        <div class="rating-item" style="background:#EEEDFE">
+          <div class="value" style="color:#534AB7">Good</div>
+          <div class="label" style="color:#534AB7">3.5 – 4.5 km/s</div>
+          <div class="desc" style="color:#3C3489">Standard quality</div>
+        </div>
+        <div class="rating-item" style="background:#FAEEDA">
+          <div class="value" style="color:#BA7517">Medium</div>
+          <div class="label" style="color:#BA7517">3.0 – 3.5 km/s</div>
+          <div class="desc" style="color:#854F0B">Monitor closely</div>
+        </div>
+        <div class="rating-item" style="background:#FCEBEB">
+          <div class="value" style="color:#E24B4A">Doubtful</div>
+          <div class="label" style="color:#E24B4A">&lt; 3.0 km/s</div>
+          <div class="desc" style="color:#A32D2D">Core extraction required</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison -->
+  <div class="comparison">
+    <h2>Why NDT Field?</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>NDT Field</th>
+          <th>Proceq</th>
+          <th>CNS PUNDIT</th>
+          <th>Excel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Licensing cost</td><td class="check">Free</td><td class="cross">$200+/yr</td><td class="cross">$150+/yr</td><td>Free</td></tr>
+        <tr><td>Works offline</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Schmidt Hammer</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✗</td><td>Manual</td></tr>
+        <tr><td>Direct UPV</td><td class="check">✓</td><td class="cross">✗</td><td class="check">✓</td><td>Manual</td></tr>
+        <tr><td>Indirect UPV</td><td class="check">✓</td><td class="cross">✗</td><td class="check">✓</td><td>Manual</td></tr>
+        <tr><td>Live regression chart</td><td class="check">✓ Live</td><td class="cross">✗</td><td>Limited</td><td>Manual</td></tr>
+        <tr><td>R² homogeneity index</td><td class="check">✓ Auto</td><td class="cross">✗</td><td class="cross">✗</td><td>Manual</td></tr>
+        <tr><td>Device agnostic</td><td class="check">✓ Any brand</td><td class="cross">Proceq only</td><td class="cross">CNS only</td><td class="cross">✗</td></tr>
+        <tr><td>NCA-compatible reports</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td>Manual</td></tr>
+        <tr><td>Public safety portal</td><td class="check">✓ First in market</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Portal banner -->
+  <div class="portal-banner">
+    <h2>NDT Field Public Safety Portal</h2>
+    <p>Search any building in Kenya by name or location and see its structural safety status — Safe, Fair, or Dangerous — based on engineer-submitted NDT test data.</p>
+    <a href="YOUR_WEB_PORTAL_URL" class="btn-portal">Search building safety records →</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>NDT Field is free software developed by <strong>Enzyme Studios</strong> for structural safety assessment in Kenya.</p>
+    <p style="margin-top:8px">
+      <a href="https://github.com/Kairuware/ndtfield-releases">GitHub</a> ·
+      <a href="https://github.com/Kairuware/ndtfield-releases/releases">All releases</a> ·
+      <a href="https://github.com/Kairuware/ndtfield-releases/issues">Report a bug</a>
+    </p>
+    <p style="margin-top:8px;opacity:0.5">© 2026 Enzyme Studios. Results must be interpreted by a qualified structural engineer.</p>
+  </footer>
+
+</body>
+</html>
